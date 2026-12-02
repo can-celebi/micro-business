@@ -86,6 +86,10 @@
   .modal .figs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: .4rem 0 .6rem; } .modal .figs svg { max-width: 100%; height: auto; flex: 1 1 240px; }
   .modal ol.st { list-style: none; padding: 0; margin: .2rem 0 .5rem; } .modal ol.st li { display: flex; gap: .5rem; margin: .25rem 0; } .modal ol.st .r { font-weight: 600; min-width: 2rem; }
   .modal .sol p { margin: 0 0 .5rem; } .modal .katex-display, .modal .op li { overflow-x: auto; overflow-y: hidden; }
+  /* Can 02.12: the option text of the student's own type under each letter in the missed table */
+  table.w tr.otr td { border-top: 0; padding-top: 0; }
+  table.w .ot { display: block; color: var(--dim); font-size: .85em; white-space: normal; overflow-x: auto; overflow-y: hidden; margin: 0 0 .2rem; } table.w .ot b { color: var(--ink); font-weight: 600; }
+  table.w { table-layout: fixed; } table.w th:first-child { width: 5rem; } table.w th.n { width: 3.4rem; } table.w th.o { width: 3.8rem; }   /* long texts wrap or scroll inside the card */
 </style>
 <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
 </head>
@@ -267,6 +271,11 @@
 
   // ---------- the page ----------
   const counts = (() => { const c = Array(12).fill(0); DATA.totals.forEach(t => c[binOf(t)]++); return c; })();
+  // the text of option k of question n as printed on type T (A's question, the type's own options)
+  const optTxt = (T, n, k) => ((T === 'A' ? QB.A[n] : Object.assign({}, QB.A[n] || {}, (QB[T] || {})[n] || {})).options || {})[k] || '';
+  // under each missed question, one full-width row: the texts of the student's answer and of the correct answer, on their own type
+  const optRow = (T, q) => { const y = q.yours && q.yours !== '-' && q.yours !== '*' ? optTxt(T, q.n, q.yours) : '', r = optTxt(T, q.n, q.right);
+    return '<tr class="otr"><td></td><td colspan="4">' + (y ? '<span class="ot"><b>Your answer ' + q.yours + ')</b> ' + y + '</span>' : '') + (r ? '<span class="ot"><b>Correct ' + q.right + ')</b> ' + r + '</span>' : '') + '</td></tr>'; };
   function show(s) {
     // the result card: the points first; above 100 the full points and the effective score
     $('card').innerHTML = '<div class="k">Your result</div><p class="hero"><b>' + s.total + '</b><span>of 114 points</span></p>' +
@@ -274,10 +283,11 @@
       '<div class="trio"><div><div class="k">Main part</div><div class="v">' + s.main + ' of 100</div></div><div><div class="k">Bonus part</div><div class="v">' + s.bonus + ' of 14</div></div><div><div class="k">Exam type</div><div class="v">' + s.type + '</div></div></div>';
     // the missed questions, in the letters of the student's own exam type
     const m = s.missed, right = 24 - m.length;
-    $('wrong').innerHTML = m.length ? '<p style="margin:0">You answered ' + right + ' of 24 questions correctly. The ' + (m.length === 1 ? 'one' : m.length) + ' you missed:</p>' +
-      '<table class="w"><tr><th>Question</th><th>Your answer</th><th>Correct</th><th class="n">Points</th><th class="o"><span style="position:absolute;left:-999em">Open</span></th></tr>' + m.map(q => '<tr><td class="q">' + q.n + '</td><td>' + (q.yours === '-' || !q.yours ? 'no answer' : q.yours === '*' ? 'no valid answer' : q.yours + ')') + '</td><td>' + q.right + ')</td><td class="n">' + q.pts + '</td><td class="o"><button type="button" class="view" data-q="' + q.n + '" aria-label="Open question ' + q.n + ' with its solution">Open</button></td></tr>').join('') + '</table>' +
-      '<p class="dim" style="margin-top:.6rem">"Open" shows the question with your answer, the correct answer and the solution. All questions: <a href="../exam/">Midterm: questions and solutions</a>.</p>'
+    $('wrong').innerHTML = m.length ? '<p style="margin:0">You answered ' + right + ' of 24 questions correctly. The ' + (m.length === 1 ? 'one' : m.length) + ' you missed. Letters as printed on your exam, Type ' + s.type + ':</p>' +
+      '<table class="w"><tr><th>Question</th><th>Your answer</th><th>Correct</th><th class="n">Points</th><th class="o"><span style="position:absolute;left:-999em">Open</span></th></tr>' + m.map(q => '<tr><td class="q">' + q.n + '</td><td>' + (q.yours === '-' || !q.yours ? 'no answer' : q.yours === '*' ? 'no valid answer' : q.yours + ')') + '</td><td>' + q.right + ')</td><td class="n">' + q.pts + '</td><td class="o"><button type="button" class="view" data-q="' + q.n + '" aria-label="Open question ' + q.n + ' with its solution">Open</button></td></tr>' + optRow(s.type, q)).join('') + '</table>' +
+      '<p class="dim" style="margin-top:.6rem">"Open" shows the question with your answer, the correct answer and the solution. All questions: <a href="../exam/">Midterm: questions and solutions</a>.' + (s.type !== 'A' ? ' That page shows Type A; your own Type ' + s.type + ', with its letters, opens with "Open".' : '') + '</p>'
       : '<p style="margin:0">You answered all 24 questions correctly.</p>';
+    mathIn($('wrong'));
     $('wrong').onclick = e => { const b = e.target.closest('button.view'); if (b) openQ(s, m.find(q => q.n === +b.dataset.q), b); };
     // the place among all results: said from the side of the students behind
     const below = DATA.totals.filter(t => t < s.total).length;
