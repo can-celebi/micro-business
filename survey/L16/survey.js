@@ -6,7 +6,6 @@
 (function () {
   const lik = (id, t, lo, hi) => ({ id, t, kind: 'lik', lo: lo || 'Not at all', hi: hi || 'Very comfortable' });
   const one = (id, t, o) => ({ id, t, kind: 'one', o });
-  const KNOW = [['0', 'Never heard of it'], ['1', 'Heard the name'], ['2', 'Could explain it']];
   const PG = { title: 'Before We Start', sub: 'Anonymous · about 2 minutes · Microeconomics · Lecture 16', items: [
     { head: 'Problem Set 5' },
     lik('ps-d', 'How hard was Problem Set 5?', 'Very easy', 'Very hard'),
@@ -16,12 +15,12 @@
     lik('c-ce', 'the certainty equivalent?'),
     lik('c-rp', 'the risk premium?'),
     lik('c-ind', 'a violation of independence in expected utility theory?'),
-    { head: 'How much do you know about' },
-    one('k-ip', 'the insurance premium?', KNOW),
-    one('k-al', 'the Allais paradox?', KNOW),
-    one('k-el', 'the Ellsberg paradox?', KNOW),
-    one('k-ex', 'expected loss?', KNOW),
-    one('k-fi', 'fair insurance?', KNOW)
+    // Can 02.12 16:31: one question, three concepts in this order, no Allais/Ellsberg; the house 1–5 scale. New keys (f-…), so the
+    // earlier k-… answers of the first version are never read as these.
+    { head: 'How familiar are you with these concepts?' },
+    lik('f-ex', 'expected loss', 'Not at all', 'Very familiar'),
+    lik('f-fi', 'fair insurance', 'Not at all', 'Very familiar'),
+    lik('f-ip', 'insurance premium', 'Not at all', 'Very familiar')
   ] };
   const POLL = 'L16-s1', ans = {};
   const app = document.getElementById('app');
