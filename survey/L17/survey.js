@@ -134,5 +134,5 @@
   if (/[?&]results\b/.test(location.search)) results();
   else if (PREVIEW) { buildSurvey(); const go = document.getElementById('go'); go.disabled = true; go.onclick = null; go.style.opacity = '.5'; go.style.cursor = 'default'; document.getElementById('msg').textContent = 'Preview: nothing is sent.'; }
   else if (P && P.teacher) teacher();
-  else { waiting(''); check(false); window.addEventListener('focus', () => check(false)); document.addEventListener('visibilitychange', () => { if (!document.hidden) check(false); }); }
+  else buildSurvey();   // Can 03.12 17:59: "survey should be open already, like should always be": no gate for students
 })();
