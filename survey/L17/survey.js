@@ -6,7 +6,7 @@
 (function () {
   const lik = (id, t, lo, hi) => ({ id, t, kind: 'lik', lo: lo || 'Not at all', hi: hi || 'Very comfortable' });
   const one = (id, t, o) => ({ id, t, kind: 'one', o });
-  const PG = { title: 'Before We Start', sub: 'Anonymous · about 1 minute · Microeconomics · Lecture 17', items: [
+  const PG = { title: 'Before We Start', sub: 'Anonymous · about 2 minutes · Microeconomics · Lecture 17', items: [
     // Can 03.12 17:33: one block, seven concepts in this order, the house 1–5 scale
     { head: 'How familiar are you with these concepts?' },
     lik('f-al', 'the Allais paradox', 'Not at all', 'Very familiar'),
@@ -15,7 +15,17 @@
     lik('f-la', 'loss aversion', 'Not at all', 'Very familiar'),
     lik('f-is', 'integration and separation of gains and losses', 'Not at all', 'Very familiar'),
     lik('f-ra', 'risk attitudes with gains and with losses', 'Not at all', 'Very familiar'),
-    lik('f-pw', 'probability weighting', 'Not at all', 'Very familiar')
+    lik('f-pw', 'probability weighting', 'Not at all', 'Very familiar'),
+    // Can 03.12 17:47: two questions after the seven (new keys at the end; the deck's results slide reads only the seven)
+    { head: 'Your other courses' },
+    one('ev', 'In your other courses this semester, have you received a course evaluation (a survey about the course)?', [['y', 'Yes'], ['n', 'No'], ['u', 'Not sure']]),
+    one('ev-w', 'If yes: when did you receive the most recent one?', [['w0', 'This week'], ['w1', 'Last week'], ['w2', 'Two weeks ago or earlier'], ['na', 'Does not apply']]),
+    // Can 03.12 17:54: four yes/no questions about classes around the holidays (new keys at the end)
+    { head: 'Classes around the holidays: what would you prefer?' },
+    one('h-16', 'No class on Wednesday 16 December?', [['y', 'Yes'], ['n', 'No']]),
+    one('h-17', 'No class on Thursday 17 December?', [['y', 'Yes'], ['n', 'No']]),
+    one('h-1617', 'No class on both 16 and 17 December?', [['y', 'Yes'], ['n', 'No']]),
+    one('h-j7', 'No class on Thursday 7 January?<br><span class="opt-note">Wednesday 6 January is already a public holiday.</span>', [['y', 'Yes'], ['n', 'No']])
   ] };
   const POLL = 'L17-s1', ans = {};
   const app = document.getElementById('app');
@@ -101,8 +111,28 @@
     document.getElementById('go').onclick = submit;
   }
   // ?preview: the full questions without the gate, nothing is ever sent (no gate read, no submit). Wins over teacher mode.
+  // ?results (Celebi 03.12): the course-evaluation and holiday questions as bars. Only the lecturer's device reads the records (one shared
+  // token, as survey-live.js); others see a note. The seven familiarity items are on the deck's results slide.
+  async function results() {
+    app.innerHTML = '<h1>' + PG.title + ' · results</h1><p class="s" id="rn">loading…</p><div id="res"></div><button class="opt" id="rf" type="button">Refresh</button>';
+    if (!(P && P.teacher)) { $('rn').textContent = 'The results are shown on the lecturer\'s screen.'; $('rf').style.display = 'none'; return; }
+    const Q = PG.items.filter(q => ['ev', 'ev-w', 'h-16', 'h-17', 'h-1617', 'h-j7'].includes(q.id));
+    async function load() {
+      $('rn').textContent = 'loading…';
+      try {
+        const A = (await P.textResults(POLL + '/')).filter(r => r.poll === POLL).map(r => r.answers || {});
+        $('rn').textContent = 'n = ' + A.length + ' · ' + new Date().toLocaleTimeString();
+        $('res').innerHTML = Q.map(q => { const n = A.filter(a => a[q.id]).length;
+          return '<h2>' + q.t + '</h2>' + q.o.map(([c, l]) => { const k = A.filter(a => a[q.id] === c).length, p = n ? Math.round(100 * k / n) : 0;
+            return '<div class="rrow"><span class="rl">' + l + '</span><span class="rt"><span class="rf" style="width:' + p + '%"></span></span><span class="rn">' + k + ' · ' + p + '%</span></div>'; }).join('') +
+            '<p class="s">' + n + ' answered this question</p>'; }).join('');
+      } catch (e) { $('rn').textContent = 'could not load: tap Refresh again'; }
+    }
+    $('rf').onclick = load; load();
+  }
   const PREVIEW = /[?&]preview\b/.test(location.search);
-  if (PREVIEW) { buildSurvey(); const go = document.getElementById('go'); go.disabled = true; go.onclick = null; go.style.opacity = '.5'; go.style.cursor = 'default'; document.getElementById('msg').textContent = 'Preview: nothing is sent.'; }
+  if (/[?&]results\b/.test(location.search)) results();
+  else if (PREVIEW) { buildSurvey(); const go = document.getElementById('go'); go.disabled = true; go.onclick = null; go.style.opacity = '.5'; go.style.cursor = 'default'; document.getElementById('msg').textContent = 'Preview: nothing is sent.'; }
   else if (P && P.teacher) teacher();
   else { waiting(''); check(false); window.addEventListener('focus', () => check(false)); document.addEventListener('visibilitychange', () => { if (!document.hidden) check(false); }); }
 })();
