@@ -565,13 +565,13 @@ html body .reveal .slides section[data-sid=L17-G0] .qr-slide { height: auto !imp
 <body data-lecture="L17" data-results="big">
 <div class="reveal"><div class="slides">
 
-<section data-sid="L17-02"><div class="title-block"><div class="t">microeconomics<span class="cursor"></span></div><div class="s">040184 · ws 2026/27 · lecture 17</div><div class="a">prospect theory: reference points, gains and losses</div></div></section>
-
-<section data-sid="L17-signin"><h2>sign in</h2><div class="rows "><div class="k fragment" data-fragment-index="1"></div><div class="v fragment" data-fragment-index="1">Tap 👤: name, nickname, class or online.</div></div></section>
+<section data-sid="L17-02"><div class="title-block"><div class="t">microeconomics<span class="cursor"></span></div><div class="s">040184 · ws 2026/27 · lecture 17</div><div class="a">the Allais and Ellsberg paradoxes, and prospect theory</div></div></section>
 
 <section id="L17-S1" data-sid="L17-S1"><h2>survey · before we start</h2><div class="qr-slide" style="height:auto;margin-top:1em"><img src="qr-s1.svg" alt="QR code to the survey" style="width:300px;height:300px"><div class="qr-link">can-celebi.github.io/micro-business/S17a</div><div class="dim small">anonymous · about 1 minute · <a href="../../survey/L17/s1/index.html" target="_blank">open the survey</a></div></div><aside class="notes">R3-21: Ali's opening survey /S17a (19_interface/L17_survey_frame.html). Open the results in teacher mode.</aside></section>
 
 <section id="L17-S1r" data-sid="L17-S1r" class="sv-live" data-poll="L17-s1"><h2>your answers</h2><p class="sub"><span class="svl-n"></span> <button class="btn ghost svl-refresh">refresh</button></p><div class="svl-grid"><div><div class="sv-box"><div class="sv-t">how familiar with these concepts</div><div class="svl-scale dim">average · 1 not at all … 5 very familiar</div><div class="bar-row" data-mean="f-al"><span class="bar-label">Allais paradox</span><span class="bar-track"><span class="bar-fill" style="width:0"></span></span><span class="bar-n">–</span></div><div class="bar-row" data-mean="f-el"><span class="bar-label">Ellsberg paradox</span><span class="bar-track"><span class="bar-fill" style="width:0"></span></span><span class="bar-n">–</span></div><div class="bar-row" data-mean="f-rd"><span class="bar-label">reference-dependent utility</span><span class="bar-track"><span class="bar-fill" style="width:0"></span></span><span class="bar-n">–</span></div><div class="bar-row" data-mean="f-la"><span class="bar-label">loss aversion</span><span class="bar-track"><span class="bar-fill" style="width:0"></span></span><span class="bar-n">–</span></div><div class="bar-row" data-mean="f-is"><span class="bar-label">integration / separation</span><span class="bar-track"><span class="bar-fill" style="width:0"></span></span><span class="bar-n">–</span></div><div class="bar-row" data-mean="f-ra"><span class="bar-label">risk attitudes, gains vs losses</span><span class="bar-track"><span class="bar-fill" style="width:0"></span></span><span class="bar-n">–</span></div><div class="bar-row" data-mean="f-pw"><span class="bar-label">probability weighting</span><span class="bar-track"><span class="bar-fill" style="width:0"></span></span><span class="bar-n">–</span></div></div></div></div><aside class="notes">R3-21: the survey answers, live.</aside></section>
+
+<section data-sid="L17-signin"><h2>sign in</h2><div class="rows "><div class="k fragment" data-fragment-index="1"></div><div class="v fragment" data-fragment-index="1">Tap 👤: name, nickname, class or online.</div></div></section>
 
 <section data-sid="L17-today"><h2>today</h2><div class="plain-lines"><div class="pl"><span class="dim">1</span> the Allais paradox</div><div class="pl"><span class="dim">2</span> the Ellsberg paradox</div><div class="pl"><span class="dim">3</span> the reference point</div><div class="pl"><span class="dim">4</span> loss aversion</div><div class="pl"><span class="dim">5</span> integration and separation</div><div class="pl"><span class="dim">6</span> risk attitudes</div><div class="pl"><span class="dim">7</span> diminishing sensitivity</div><div class="pl"><span class="dim">8</span> probability weighting</div><div class="pl"><span class="dim">9</span> what this means for our daily choices</div></div><aside class="notes"></aside></section>
 
@@ -793,5 +793,8 @@ html body .reveal .slides section[data-sid=L17-G0] .qr-slide { height: auto !imp
     Reveal.on('ready', function (e) { fill(e.currentSlide); });
   })();
 </script>
+<script>/* L17-S1r: refresh the survey answers every 8 s while the slide is shown (Can 17:57); the [refresh] control stays as a fallback */
+(function(){ var t=null; function go(s){ if(t){clearInterval(t);t=null;} if(s && s.id==='L17-S1r'){ t=setInterval(function(){ var b=s.querySelector('.svl-refresh'); if(b && b.offsetParent!==null) b.click(); }, 8000); } }
+if(window.Reveal){ Reveal.on('slidechanged', function(e){ go(e.currentSlide); }); Reveal.on('ready', function(e){ go(e.currentSlide); }); } })();</script>
 </body>
 </html>
