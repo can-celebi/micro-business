@@ -19,7 +19,13 @@
     // Can 03.12 17:47: two questions after the seven (new keys at the end; the deck's results slide reads only the seven)
     { head: 'Your other courses' },
     one('ev', 'In your other courses this semester, have you received a course evaluation (a survey about the course)?', [['y', 'Yes'], ['n', 'No'], ['u', 'Not sure']]),
-    one('ev-w', 'If yes: when did you receive the most recent one?', [['w0', 'This week'], ['w1', 'Last week'], ['w2', 'Two weeks ago or earlier'], ['na', 'Does not apply']])
+    one('ev-w', 'If yes: when did you receive the most recent one?', [['w0', 'This week'], ['w1', 'Last week'], ['w2', 'Two weeks ago or earlier'], ['na', 'Does not apply']]),
+    // Can 03.12 17:54: four yes/no questions about classes around the holidays (new keys at the end)
+    { head: 'Classes around the holidays: what would you prefer?' },
+    one('h-16', 'No class on Wednesday 16 December?', [['y', 'Yes'], ['n', 'No']]),
+    one('h-17', 'No class on Thursday 17 December?', [['y', 'Yes'], ['n', 'No']]),
+    one('h-1617', 'No class on both 16 and 17 December?', [['y', 'Yes'], ['n', 'No']]),
+    one('h-j7', 'No class on Thursday 7 January?<br><span class="opt-note">Wednesday 6 January is already a public holiday.</span>', [['y', 'Yes'], ['n', 'No']])
   ] };
   const POLL = 'L17-s1', ans = {};
   const app = document.getElementById('app');
@@ -105,12 +111,12 @@
     document.getElementById('go').onclick = submit;
   }
   // ?preview: the full questions without the gate, nothing is ever sent (no gate read, no submit). Wins over teacher mode.
-  // ?results (Celebi 03.12): the two course-evaluation questions as bars. Only the lecturer's device reads the records (one shared
+  // ?results (Celebi 03.12): the course-evaluation and holiday questions as bars. Only the lecturer's device reads the records (one shared
   // token, as survey-live.js); others see a note. The seven familiarity items are on the deck's results slide.
   async function results() {
     app.innerHTML = '<h1>' + PG.title + ' · results</h1><p class="s" id="rn">loading…</p><div id="res"></div><button class="opt" id="rf" type="button">Refresh</button>';
     if (!(P && P.teacher)) { $('rn').textContent = 'The results are shown on the lecturer\'s screen.'; $('rf').style.display = 'none'; return; }
-    const Q = PG.items.filter(q => q.id === 'ev' || q.id === 'ev-w');
+    const Q = PG.items.filter(q => ['ev', 'ev-w', 'h-16', 'h-17', 'h-1617', 'h-j7'].includes(q.id));
     async function load() {
       $('rn').textContent = 'loading…';
       try {
