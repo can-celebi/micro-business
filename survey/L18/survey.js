@@ -1,5 +1,5 @@
-// L18 opening survey (brief 09.12, B1): how familiar the class is with seven concepts of today's lecture. Tap answers only.
-// From survey/L17/survey.js (signed 471a11ffeebe), cut to the seven items: anonymous, one record per device, poll "L18-s1"
+// L18 opening survey (brief 09.12, B1): how familiar the class is with six concepts of today's lecture. Tap answers only.
+// From survey/L17/survey.js (signed 471a11ffeebe), cut to the six items: anonymous, one record per device, poll "L18-s1"
 // (submitText). Open for students from the start (Can 03.12: "survey should be open already, like should always be"), so no gate.
 // The deck shows the results with survey-live.js (section data-poll="L18-s1").
 (function () {
@@ -11,8 +11,7 @@
     lik('f-as', 'adverse selection', 'Not at all', 'Very familiar'),
     lik('f-ml', 'the market for lemons', 'Not at all', 'Very familiar'),
     lik('f-sd', 'statistical discrimination', 'Not at all', 'Very familiar'),
-    lik('f-mh', 'moral hazard', 'Not at all', 'Very familiar'),
-    lik('f-dd', 'deductibles and partial insurance', 'Not at all', 'Very familiar')
+    lik('f-mh', 'moral hazard', 'Not at all', 'Very familiar')
   ] };
   const POLL = 'L18-s1', ans = {};
   const app = document.getElementById('app');
