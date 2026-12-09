@@ -29,9 +29,14 @@
   const P = window.MicroPoll;
   const $ = id => document.getElementById(id);
 
-  // the lecturer's device: how many answered (the results are on the deck's "your answers" slide and on ?results)
+  // the lecturer's device: says plainly that the survey is open (Can 09.12: the old "open for students" line was not clear enough),
+  // why this page shows instead of the questions, a link to the questions in ?preview (nothing is sent), and how many answered.
+  // The results are on the deck's "your answers" slide and on ?results.
   async function teacher() {
-    app.innerHTML = '<h1>' + PG.title + ' · lecturer</h1><p class="s">open for students</p><div class="opts"><button class="opt" id="rf" type="button">Refresh</button></div><div id="res" class="msg"></div>';
+    app.innerHTML = '<p style="font-size:1.5rem;font-weight:700;line-height:1.3;margin:0 0 .6rem">The survey is open. Students can answer now; nothing needs to be clicked.</p>' +
+      '<p class="s">You see this page, and not the questions, because this browser is in teacher mode.</p>' +
+      '<p><a href="?preview">See the questions as the students see them</a> <span class="s">(nothing is sent)</span></p>' +
+      '<div class="opts"><button class="opt" id="rf" type="button">Refresh the number of answers</button></div><div id="res" class="msg"></div>';
     async function refresh() {
       $('res').textContent = 'loading…';
       try { const r = await P.textResults(POLL).catch(() => []); const n = new Set((r || []).filter(x => x.poll === POLL).map(x => x.client)).size; $('res').innerHTML = '<b>' + n + ' answered</b> <span class="s">· the results are on the next slide</span>'; }
